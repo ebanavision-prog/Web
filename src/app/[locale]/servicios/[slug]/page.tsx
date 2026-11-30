@@ -24,6 +24,10 @@ export const dynamic = "force-dynamic";
 
 async function findService(slug: string) {
   const services = await getServices();
+  console.error(
+    "[DEBUG servicios]",
+    JSON.stringify({ slug, slugType: typeof slug, count: services.length, slugs: services.map((s) => s.slug) })
+  );
   return services.find((s) => s.slug === slug) ?? null;
 }
 
