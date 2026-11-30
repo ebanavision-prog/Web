@@ -1,0 +1,38 @@
+{
+  "node": {
+    "0001d03d49ee15c3aae8d760a074259e1e13934a3c": {
+      "workers": {
+        "app/admin/(dashboard)/voces/leads/page": {
+          "moduleId": 51413,
+          "async": false,
+          "codeHash": null
+        }
+      },
+      "exportedName": "logoutAction",
+      "filename": "src/app/admin/(dashboard)/logout-action.ts"
+    },
+    "6030d1f6f6b0dd4fbc6338c01f1b8d0d5f19abcff4": {
+      "workers": {
+        "app/admin/(dashboard)/voces/leads/page": {
+          "moduleId": 51413,
+          "async": false,
+          "codeHash": null
+        }
+      },
+      "exportedName": "updateVocesLeadStatus",
+      "filename": "src/app/admin/(dashboard)/voces/leads/actions.ts"
+    },
+    "4074ea21b8931d4e0488487bac134d9abced6a85db": {
+      "workers": {
+        "app/admin/(dashboard)/voces/leads/page": {
+          "moduleId": 51413,
+          "async": false,
+          "codeHash": null
+        }
+      },
+      "exportedName": "deleteVocesLead",
+      "filename": "src/app/admin/(dashboard)/voces/leads/actions.ts"
+    }
+  },
+  "edge": {}
+}

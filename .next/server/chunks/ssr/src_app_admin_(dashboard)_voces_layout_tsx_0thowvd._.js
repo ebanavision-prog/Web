@@ -1,0 +1,3 @@
+module.exports=[37022,a=>{"use strict";var b=a.i(7997),c=a.i(5246);a.i(70396);var d=a.i(73727),e=a.i(77142);async function f({children:a}){let g=(await (0,c.headers)()).get("host")?.split(":")[0]??"";return e.VOCES_HOSTS.includes(g)||(0,d.notFound)(),(0,b.jsx)(b.Fragment,{children:a})}a.s(["default",0,f])},43590,function(a){a.n(a.i(37022))}];
+
+//# sourceMappingURL=src_app_admin_%28dashboard%29_voces_layout_tsx_0thowvd._.js.map

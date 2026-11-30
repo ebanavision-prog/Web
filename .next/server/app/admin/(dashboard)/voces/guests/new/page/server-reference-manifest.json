@@ -1,0 +1,60 @@
+{
+  "node": {
+    "0001d03d49ee15c3aae8d760a074259e1e13934a3c": {
+      "workers": {
+        "app/admin/(dashboard)/voces/guests/new/page": {
+          "moduleId": 54319,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "logoutAction",
+      "filename": "src/app/admin/(dashboard)/logout-action.ts"
+    },
+    "407c0ad650a65165102bf0bef2d64dc8ac0f67a945": {
+      "workers": {
+        "app/admin/(dashboard)/voces/guests/new/page": {
+          "moduleId": 54319,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "uploadImageAction",
+      "filename": "src/app/admin/(dashboard)/upload-action.ts"
+    },
+    "406968d49497c5744ac99689c3f056777bff075e0a": {
+      "workers": {
+        "app/admin/(dashboard)/voces/guests/new/page": {
+          "moduleId": 54319,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "deleteVocesGuest",
+      "filename": "src/app/admin/(dashboard)/voces/guests/actions.ts"
+    },
+    "40d2e3aefcd232669d24b3ed178140cefc616f6c3d": {
+      "workers": {
+        "app/admin/(dashboard)/voces/guests/new/page": {
+          "moduleId": 54319,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "createVocesGuest",
+      "filename": "src/app/admin/(dashboard)/voces/guests/actions.ts"
+    },
+    "60604833033f8b1c621ecd4d6c624735506b16aade": {
+      "workers": {
+        "app/admin/(dashboard)/voces/guests/new/page": {
+          "moduleId": 54319,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "updateVocesGuest",
+      "filename": "src/app/admin/(dashboard)/voces/guests/actions.ts"
+    }
+  },
+  "edge": {}
+}

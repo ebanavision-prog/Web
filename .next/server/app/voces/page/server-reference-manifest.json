@@ -1,0 +1,16 @@
+{
+  "node": {
+    "4065c638280f4c79e210a7fa222ee8b0c1dcc9b121": {
+      "workers": {
+        "app/voces/page": {
+          "moduleId": 80289,
+          "async": false,
+          "codeHash": null
+        }
+      },
+      "exportedName": "submitVocesLead",
+      "filename": "src/app/voces/actions.ts"
+    }
+  },
+  "edge": {}
+}
