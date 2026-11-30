@@ -29,6 +29,18 @@ body {
   letter-spacing: -0.02em;
 }
 
+/* Voces de Cambio: subtle grid + a soft red glow for sections that would
+   otherwise be flat near-black, same visual language as Nexora's
+   .hero-pattern but tuned to this page's red/black identity. */
+.voces-pattern {
+  background-color: #000;
+  background-image:
+    radial-gradient(circle at 85% 15%, color-mix(in srgb, #dc2626 28%, transparent), transparent 55%),
+    linear-gradient(color-mix(in srgb, white 5%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, white 5%, transparent) 1px, transparent 1px);
+  background-size: auto, 44px 44px, 44px 44px;
+}
+
 @keyframes marquee {
   from {
     transform: translateX(0);

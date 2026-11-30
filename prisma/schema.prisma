@@ -28,6 +28,11 @@ enum LeadStatus {
   CONTACTADO
 }
 
+enum VocesLeadStatus {
+  NUEVO
+  CONTACTADO
+}
+
 model AdminUser {
   id                   Int       @id @default(autoincrement())
   email                String    @unique
@@ -173,4 +178,51 @@ model Lead {
   service   String?
   status    LeadStatus @default(NUEVO)
   createdAt DateTime   @default(now())
+}
+
+// Independent landing page at vocesdecambio.ebanavision.com, routed from
+// src/app/voces (outside the [locale] tree — Spanish only, no i18n Json
+// fields needed here unlike the rest of this schema).
+model VocesGuest {
+  id         Int      @id @default(autoincrement())
+  name       String
+  role       String
+  topic      String?
+  photoUrl   String?
+  episodeUrl String?
+  sortOrder  Int      @default(0)
+  published  Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model VocesLead {
+  id           Int             @id @default(autoincrement())
+  name         String
+  organization String?
+  role         String?
+  contact      String
+  message      String?         @db.Text
+  status       VocesLeadStatus @default(NUEVO)
+  createdAt    DateTime        @default(now())
+}
+
+model VocesSettings {
+  id                      Int      @id @default(1)
+  whatsappNumber          String?
+  contactEmail            String?
+  originVideoYoutubeId    String?
+  headerVideoYoutubeId    String?
+  presenterName           String?
+  presenterBio            String?  @db.Text
+  presenterPhotoUrl       String?
+  presenterVideoYoutubeId String?
+  instagramUrl            String?
+  youtubeUrl              String?
+  showHistoriaSection     Boolean  @default(true)
+  showMisionSection       Boolean  @default(true)
+  showReasonsSection      Boolean  @default(true)
+  showStepsSection        Boolean  @default(true)
+  showPresenterSection    Boolean  @default(true)
+  updatedAt               DateTime @updatedAt
 }
