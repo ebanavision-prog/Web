@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { routing } from "@/i18n/routing";
-import { getProjects, getBlogPosts } from "@/lib/content";
+import { getProjects, getBlogPosts, getServices } from "@/lib/content";
+import { LANDING_PAGE_SLUGS } from "@/lib/service-landing-pages";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://ebanavision.com";
 
@@ -18,6 +19,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: "weekly",
     priority: locale === routing.defaultLocale ? 1 : 0.8,
   }));
+
+  const services = await getServices();
+  const landingServices = services.filter((service) => LANDING_PAGE_SLUGS.has(service.slug));
+  const serviceLandingEntries: MetadataRoute.Sitemap = landingServices.flatMap((service) =>
+    routing.locales.map((locale) => ({
+      url: `${SITE_URL}/${locale}/servicios/${service.slug}`,
+      lastModified: service.updatedAt,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    }))
+  );
 
   const projects = await getProjects();
   const projectEntries: MetadataRoute.Sitemap = projects.flatMap((project) =>
@@ -46,5 +58,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }))
   );
 
-  return [...homeEntries, ...projectEntries, ...blogEntries, ...blogPostEntries];
+  return [
+    ...homeEntries,
+    ...serviceLandingEntries,
+    ...projectEntries,
+    ...blogEntries,
+    ...blogPostEntries,
+  ];
 }

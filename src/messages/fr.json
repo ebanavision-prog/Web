@@ -26,13 +26,20 @@
     "heading": "Services",
     "subheading": "Tout ce dont vous avez besoin sous un même toit",
     "all": "Tous",
-    "detailsCta": "En savoir plus"
+    "detailsCta": "En savoir plus",
+    "viewLandingCta": "Voir le portfolio complet"
   },
   "projectPage": {
     "backToPortfolio": "Retour au portfolio",
     "galleryHeading": "Galerie",
     "moreWorkHeading": "Plus de projets similaires",
     "heroCta": "Je veux un projet comme celui-ci"
+  },
+  "servicePage": {
+    "heroCta": "Je veux commencer",
+    "includedHeading": "Ce qui est inclus",
+    "galleryHeading": "Travaux connexes",
+    "gallerySubheading": "Un aperçu de projets réels dans cette catégorie."
   },
   "process": {
     "heading": "Comment nous travaillons"

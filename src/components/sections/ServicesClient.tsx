@@ -3,11 +3,13 @@
 import { useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import Image from "next/image";
+import Link from "next/link";
 import type { Service } from "@prisma/client";
 import { X } from "lucide-react";
 import { ALL_CATEGORIES, categoryLabel } from "@/lib/categories";
 import { getIcon } from "@/lib/icon-map";
 import { pickText, pickList } from "@/lib/localized";
+import { LANDING_PAGE_SLUGS } from "@/lib/service-landing-pages";
 import type { AppLocale } from "@/i18n/routing";
 
 export default function ServicesClient({ services }: { services: Service[] }) {
@@ -117,13 +119,24 @@ export default function ServicesClient({ services }: { services: Service[] }) {
                 </li>
               ))}
             </ul>
-            <a
-              href="#contacto"
-              onClick={() => setSelected(null)}
-              className="inline-block rounded-full bg-brand-red px-6 py-3 text-sm font-medium text-white"
-            >
-              {pickText(selected.ctaText, locale) || t("detailsCta")}
-            </a>
+            <div className="flex flex-wrap gap-3">
+              <a
+                href="#contacto"
+                onClick={() => setSelected(null)}
+                className="inline-block rounded-full bg-brand-red px-6 py-3 text-sm font-medium text-white"
+              >
+                {pickText(selected.ctaText, locale) || t("detailsCta")}
+              </a>
+              {LANDING_PAGE_SLUGS.has(selected.slug) && (
+                <Link
+                  href={`/${locale}/servicios/${selected.slug}`}
+                  onClick={() => setSelected(null)}
+                  className="inline-block rounded-full border border-zinc-300 px-6 py-3 text-sm font-medium text-zinc-700 hover:border-brand-red hover:text-brand-red dark:border-zinc-700 dark:text-zinc-200"
+                >
+                  {t("viewLandingCta")}
+                </Link>
+              )}
+            </div>
           </div>
         </div>
       )}

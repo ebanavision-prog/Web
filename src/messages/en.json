@@ -26,13 +26,20 @@
     "heading": "Services",
     "subheading": "Everything you need under one roof",
     "all": "All",
-    "detailsCta": "Learn more"
+    "detailsCta": "Learn more",
+    "viewLandingCta": "View full portfolio"
   },
   "projectPage": {
     "backToPortfolio": "Back to portfolio",
     "galleryHeading": "Gallery",
     "moreWorkHeading": "More work like this",
     "heroCta": "I want a project like this"
+  },
+  "servicePage": {
+    "heroCta": "I want to start",
+    "includedHeading": "What's included",
+    "galleryHeading": "Related work",
+    "gallerySubheading": "A sample of real projects in this category."
   },
   "process": {
     "heading": "How we work"
