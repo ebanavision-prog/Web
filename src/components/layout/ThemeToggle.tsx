@@ -1,18 +1,19 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Sun, Moon } from "lucide-react";
 
-export default function ThemeToggle() {
-  const [isDark, setIsDark] = useState(false);
+// The inline script in src/app/layout.tsx already applies the `dark` class
+// to <html> before hydration — read it back synchronously here instead of
+// defaulting to false and flipping in an effect, which caused the icon to
+// flash Moon->Sun on every load for dark-mode visitors.
+function getInitialIsDark() {
+  if (typeof document === "undefined") return false;
+  return document.documentElement.classList.contains("dark");
+}
 
-  useEffect(() => {
-    const stored = localStorage.getItem("theme");
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const dark = stored ? stored === "dark" : prefersDark;
-    setIsDark(dark);
-    document.documentElement.classList.toggle("dark", dark);
-  }, []);
+export default function ThemeToggle() {
+  const [isDark, setIsDark] = useState(getInitialIsDark);
 
   function toggle() {
     const next = !isDark;
@@ -25,6 +26,7 @@ export default function ThemeToggle() {
     <button
       onClick={toggle}
       aria-label="Cambiar tema"
+      suppressHydrationWarning
       className="rounded-full p-2 text-zinc-500 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800"
     >
       {isDark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
