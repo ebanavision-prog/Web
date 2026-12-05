@@ -1,0 +1,38 @@
+{
+  "node": {
+    "0001d03d49ee15c3aae8d760a074259e1e13934a3c": {
+      "workers": {
+        "app/admin/(dashboard)/voces/settings/page": {
+          "moduleId": 73159,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "logoutAction",
+      "filename": "src/app/admin/(dashboard)/logout-action.ts"
+    },
+    "407c0ad650a65165102bf0bef2d64dc8ac0f67a945": {
+      "workers": {
+        "app/admin/(dashboard)/voces/settings/page": {
+          "moduleId": 73159,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "uploadImageAction",
+      "filename": "src/app/admin/(dashboard)/upload-action.ts"
+    },
+    "4071666a5bdb926ead9eb6aa2b2dde8f83ffabbdcf": {
+      "workers": {
+        "app/admin/(dashboard)/voces/settings/page": {
+          "moduleId": 73159,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "updateVocesSettings",
+      "filename": "src/app/admin/(dashboard)/voces/settings/actions.ts"
+    }
+  },
+  "edge": {}
+}
