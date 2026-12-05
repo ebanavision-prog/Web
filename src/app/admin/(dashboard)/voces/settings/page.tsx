@@ -9,7 +9,9 @@ export default async function VocesSettingsPage() {
     <div>
       <h1 className="mb-6 text-2xl font-semibold">Voces de Cambio — Ajustes</h1>
       <form action={updateVocesSettings} className="max-w-2xl">
-        <h2 className="mb-3 mt-2 text-lg font-medium text-zinc-300">Vídeos (ID de YouTube)</h2>
+        <h2 className="mb-3 mt-2 text-lg font-medium text-zinc-300">
+          Vídeos (pega el enlace completo de YouTube o solo el ID)
+        </h2>
         <div className="mb-5">
           <label className="mb-1 block text-sm text-zinc-400">
             Vídeo 1 — Origen del proyecto (Sección &quot;Nuestra historia&quot;)
@@ -18,17 +20,6 @@ export default async function VocesSettingsPage() {
             type="text"
             name="originVideoYoutubeId"
             defaultValue={settings?.originVideoYoutubeId ?? ""}
-            className="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-white"
-          />
-        </div>
-        <div className="mb-5">
-          <label className="mb-1 block text-sm text-zinc-400">
-            Vídeo 2 — Cabecera oficial del programa (Sección &quot;Conoce el programa&quot;)
-          </label>
-          <input
-            type="text"
-            name="headerVideoYoutubeId"
-            defaultValue={settings?.headerVideoYoutubeId ?? ""}
             className="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-white"
           />
         </div>
@@ -59,7 +50,7 @@ export default async function VocesSettingsPage() {
         />
         <div className="mb-5">
           <label className="mb-1 block text-sm text-zinc-400">
-            Vídeo breve de presentación (ID de YouTube, opcional)
+            Vídeo breve de presentación (enlace completo o ID de YouTube, opcional)
           </label>
           <input
             type="text"

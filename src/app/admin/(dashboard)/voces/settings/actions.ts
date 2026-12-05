@@ -3,19 +3,22 @@
 import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
 import { requireSession } from "@/lib/auth";
+import { extractYoutubeId } from "@/lib/voces";
 
 export async function updateVocesSettings(formData: FormData) {
   await requireSession();
 
+  const originVideoRaw = String(formData.get("originVideoYoutubeId") ?? "");
+  const presenterVideoRaw = String(formData.get("presenterVideoYoutubeId") ?? "");
+
   const data = {
     whatsappNumber: String(formData.get("whatsappNumber") ?? "") || null,
     contactEmail: String(formData.get("contactEmail") ?? "") || null,
-    originVideoYoutubeId: String(formData.get("originVideoYoutubeId") ?? "") || null,
-    headerVideoYoutubeId: String(formData.get("headerVideoYoutubeId") ?? "") || null,
+    originVideoYoutubeId: extractYoutubeId(originVideoRaw),
     presenterName: String(formData.get("presenterName") ?? "") || null,
     presenterBio: String(formData.get("presenterBio") ?? "") || null,
     presenterPhotoUrl: String(formData.get("presenterPhotoUrl") ?? "") || null,
-    presenterVideoYoutubeId: String(formData.get("presenterVideoYoutubeId") ?? "") || null,
+    presenterVideoYoutubeId: extractYoutubeId(presenterVideoRaw),
     instagramUrl: String(formData.get("instagramUrl") ?? "") || null,
     youtubeUrl: String(formData.get("youtubeUrl") ?? "") || null,
     showHistoriaSection: formData.get("showHistoriaSection") === "on",
